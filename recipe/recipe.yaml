@@ -2,7 +2,7 @@
 
 context:
   version: "9.7.2"
-  build: 3
+  build: 4
   minor_version: ${{ (version | split('.'))[:2] | join('.') }}
 
 recipe:
@@ -283,7 +283,24 @@ outputs:
         # and https://github.com/conda-forge/vtk-feedstock/issues/372
         - ${{ pin_subpackage("vtk-base", upper_bound='x.x.x') }}
         - ${{ pin_subpackage("vtk-io-ffmpeg", upper_bound='x.x.x') }}
-        # The following dependencies are here to make sure that find_package(VTK) works fine, they could be moved to vtk-devel if that is ever created
+      run_exports:
+        - ${{ pin_subpackage('vtk-base', upper_bound='x.x.x') }}
+    tests:
+      - python:
+          imports:
+            - vtk
+            - vtk.vtkIOFFMPEG
+
+  - package:
+      name: vtk-devel
+    build: {}
+    requirements:
+      build: []
+      host:
+        - python
+      run:
+        - ${{ pin_subpackage("vtk", upper_bound='x.x.x') }}
+        # The following dependencies are here to make sure that find_package(VTK) works fine
         - if: linux
           then:
             - libgl-devel
@@ -296,10 +313,6 @@ outputs:
       run_exports:
         - ${{ pin_subpackage('vtk-base', upper_bound='x.x.x') }}
     tests:
-      - python:
-          imports:
-            - vtk
-            - vtk.vtkIOFFMPEG
       - script:
           # uncomment once we fix test_vtk.py, see https://github.com/conda-forge/vtk-feedstock/issues/383#issuecomment-2890722669
           # - python test_vtk.py
