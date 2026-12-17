@@ -76,7 +76,7 @@ outputs:
         - jsoncpp
         - expat
         - fmt
-        - fast_float
+        - fast_float >=8,<9  # VTK asks CMake for 8.0.0, and 9 does not satisfy that
         - libharu
         - exprtk
         - cgns
@@ -147,7 +147,7 @@ outputs:
         - utfcpp
         - nlohmann_json
         - cli11
-        - fast_float
+        - fast_float >=8,<9
         - numpy
         - wslink
         - matplotlib-base >=2.0.0
