@@ -2,7 +2,7 @@
 
 context:
   version: "9.7.2"
-  build: 3
+  build: 4
   minor_version: ${{ (version | split('.'))[:2] | join('.') }}
 
 recipe:
@@ -76,7 +76,8 @@ outputs:
         - jsoncpp
         - expat
         - fmt
-        - fast_float
+        # VTK's exported CMake config requires FastFloat 8.x.
+        - fast_float >=8,<9
         - libharu
         - exprtk
         - cgns
@@ -147,7 +148,7 @@ outputs:
         - utfcpp
         - nlohmann_json
         - cli11
-        - fast_float
+        - fast_float >=8,<9
         - numpy
         - wslink
         - matplotlib-base >=2.0.0
