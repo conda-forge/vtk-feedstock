@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
 
 context:
-  version: "9.7.2"
-  build: 3
+  version: "9.7.3"
+  build: 0
   minor_version: ${{ (version | split('.'))[:2] | join('.') }}
 
 recipe:
@@ -11,7 +11,7 @@ recipe:
 
 source:
   url: http://www.vtk.org/files/release/${{ minor_version }}/VTK-${{ version }}.tar.gz
-  sha256: fecef55df5caec6298ce190024060a90ce3bb515033c0f18968b9ab5c12bf796
+  sha256: 2077156a0464382b36e88cf105e8ac82117ac65ea7dc317c05e70480a28df27d
   patches:
     - if: win
       then:
