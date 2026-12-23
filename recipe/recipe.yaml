@@ -70,6 +70,7 @@ outputs:
         - freetype
         - hdf5
         - hdf5 * nompi_*
+        - hdf5 !=2.3.0  # leaks -D_GNU_SOURCE, breaks vendored h5hut; remove once HDFGroup/hdf5#6983 is released
         - libxml2-devel
         - libpng
         - libjpeg-turbo
