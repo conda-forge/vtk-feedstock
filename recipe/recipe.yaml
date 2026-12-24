@@ -353,6 +353,8 @@ about:
     - vendored-token-license.txt  # https://gitlab.kitware.com/vtk/vtk/-/blob/master/ThirdParty/token/vtktoken/license.md
     - vendored-verdict-license.txt  # https://gitlab.kitware.com/vtk/vtk/-/blob/master/ThirdParty/verdict/vtkverdict/LICENSE
     - vendored-scn-license.txt  # https://gitlab.kitware.com/vtk/vtk/-/blob/master/ThirdParty/scn/vtkscn/LICENSE
+    - Rendering/OpenXR/LICENSE  # Apache-2.0, code from Microsoft
+    - Rendering/WebXR/LICENSE  # MIT, code from Vhite Rabbit
   summary: >
     The Visualization Toolkit (VTK) is an open-source, freely available software system for 3D computer graphics, modeling, image processing, volume rendering, scientific visualization, and information visualization.
   repository: https://gitlab.kitware.com/vtk/vtk
