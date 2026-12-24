@@ -238,7 +238,7 @@ outputs:
           # ...
           # {% endfor %}
           # But it breaks the linter :( so we do it manually
-              - if not exist %PREFIX%\\Lib\\site-packages\\vtkmodules\\vtkCommonCore.pyi exit 1
+              - if not exist %SP_DIR%\\vtkmodules\\vtkCommonCore.pyi exit 1
               - if not exist %PREFIX%\\Library\\lib\\vtkGUISupportQt-${{ minor_version }}.lib exit 1
               - if not exist %PREFIX%\\Library\\bin\\vtkGUISupportQt-${{ minor_version }}.dll exit 1
               - if not exist %PREFIX%\\Library\\lib\\vtkRenderingQt-${{ minor_version }}.lib exit 1
