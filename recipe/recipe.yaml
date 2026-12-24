@@ -316,15 +316,24 @@ outputs:
             - vtk
             - vtk.vtkIOFFMPEG
       - script:
-          # uncomment once we fix test_vtk.py, see https://github.com/conda-forge/vtk-feedstock/issues/383#issuecomment-2890722669
-          # - python test_vtk.py
+          # headless software rendering
+          - if: linux and build_platform == target_platform
+            then:
+              - python test_vtk.py
           - if: build_platform == target_platform
             then:
               - cmake-package-check VTK
             else:
               - echo "Do not run cmake-package-check in cross-compilation as it is flaky"
+        files:
+          recipe:
+            - test_vtk.py
+            - tests/ref.vtu
         requirements:
           run:
+            - if: linux
+              then:
+                - mesa-llvmpipe
             - pip
             - setuptools
             - cmake-package-check
