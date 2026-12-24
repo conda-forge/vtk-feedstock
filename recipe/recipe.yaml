@@ -2,7 +2,7 @@
 
 context:
   version: "9.7.2"
-  build: 4
+  build: 5
   minor_version: ${{ (version | split('.'))[:2] | join('.') }}
 
 recipe:
@@ -29,10 +29,6 @@ source:
 
 build:
   number: ${{ build }}
-  # TODO: temporary, drop before merging
-  skip:
-    - not win
-    - python and not match(python, "3.12.*")
 
 outputs:
   - package:
