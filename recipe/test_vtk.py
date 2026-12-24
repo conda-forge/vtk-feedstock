@@ -1,13 +1,12 @@
-import pkg_resources
-import vtk
-import sys
+import importlib.metadata
 import os
 
-# If this fails it raises a DistributionNotFound exception
-pkg_resources.get_distribution('vtk')
+import vtk
 
-# As of VTK 9.4, Linux and Windows should automatically fall back to using OSMesa
-# if there is no valid display or OpenGL is too old, so tests should work on all OSes.
+# If this fails it raises a PackageNotFoundError exception
+importlib.metadata.version('vtk')
+
+# Without a display, VTK renders with EGL, which needs mesa-llvmpipe if there is no GPU.
 
 # test libpng, since this was causing trouble in OSX previously
 source = vtk.vtkCubeSource()
@@ -35,10 +34,14 @@ writer.SetFileName('cube.png')
 writer.SetInputData(window_filter.GetOutput())
 writer.Write()
 
+# the cube must be visible: more than one colour in the image
+scalars = window_filter.GetOutput().GetPointData().GetScalars()
+assert scalars.GetRange(0)[0] != scalars.GetRange(0)[1], 'nothing was rendered'
+
 # test for https://gitlab.kitware.com/vtk/vtk/-/issues/19258
 # test from https://gitlab.archlinux.org/archlinux/packaging/packages/paraview/-/issues/4#note_166231
 reader = vtk.vtkXMLUnstructuredGridReader()
-reader.SetFileName(os.environ["RECIPE_DIR"] + "/tests/ref.vtu")
+reader.SetFileName(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tests', 'ref.vtu'))
 reader.Update()
 points = reader.GetOutput().GetPoints()
 # this will be None with expat 2.6

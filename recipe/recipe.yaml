@@ -2,7 +2,7 @@
 
 context:
   version: "9.7.2"
-  build: 4
+  build: 5
   minor_version: ${{ (version | split('.'))[:2] | join('.') }}
 
 recipe:
@@ -132,6 +132,10 @@ outputs:
         - libogg
         - libtheora
         - nlohmann_json
+        # VTK's OpenXR module only supports Windows and X11
+        - if: not osx
+          then:
+            - openxr-sdk
         - proj
         - sqlite
         - viskores >=1.1
@@ -210,10 +214,18 @@ outputs:
             - vtkmodules.vtkViewsCore
             - vtkmodules.vtkRenderingQt
             - vtkmodules.vtkRenderingVolume
+            - vtkmodules.vtkImagingOpenGL2
+            - vtkmodules.vtkIOGeoJSON
+            - vtkmodules.vtkRenderingExternal
+            - vtkmodules.vtkRenderingVR
+            - vtkmodules.vtkRenderingWebXR
             - vtkmodules.vtkInteractionWidgets
             - vtkmodules.vtkWebCore
             - vtkmodules.web
             - vtkmodules.web.utils
+            - if: not osx
+              then:
+                - vtkmodules.vtkRenderingOpenXR
             - if: not win
               then:
                 - vtkmodules.tk.vtkTkRenderWidget
@@ -304,15 +316,24 @@ outputs:
             - vtk
             - vtk.vtkIOFFMPEG
       - script:
-          # uncomment once we fix test_vtk.py, see https://github.com/conda-forge/vtk-feedstock/issues/383#issuecomment-2890722669
-          # - python test_vtk.py
+          # headless software rendering
+          - if: linux and build_platform == target_platform
+            then:
+              - python test_vtk.py
           - if: build_platform == target_platform
             then:
               - cmake-package-check VTK
             else:
               - echo "Do not run cmake-package-check in cross-compilation as it is flaky"
+        files:
+          recipe:
+            - test_vtk.py
+            - tests/ref.vtu
         requirements:
           run:
+            - if: linux
+              then:
+                - mesa-llvmpipe
             - pip
             - setuptools
             - cmake-package-check
@@ -332,6 +353,8 @@ about:
     - vendored-token-license.txt  # https://gitlab.kitware.com/vtk/vtk/-/blob/master/ThirdParty/token/vtktoken/license.md
     - vendored-verdict-license.txt  # https://gitlab.kitware.com/vtk/vtk/-/blob/master/ThirdParty/verdict/vtkverdict/LICENSE
     - vendored-scn-license.txt  # https://gitlab.kitware.com/vtk/vtk/-/blob/master/ThirdParty/scn/vtkscn/LICENSE
+    - Rendering/OpenXR/LICENSE  # Apache-2.0, code from Microsoft
+    - Rendering/WebXR/LICENSE  # MIT, code from Vhite Rabbit
   summary: >
     The Visualization Toolkit (VTK) is an open-source, freely available software system for 3D computer graphics, modeling, image processing, volume rendering, scientific visualization, and information visualization.
   repository: https://gitlab.kitware.com/vtk/vtk
