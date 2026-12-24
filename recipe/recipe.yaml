@@ -2,7 +2,7 @@
 
 context:
   version: "9.7.2"
-  build: 4
+  build: 5
   minor_version: ${{ (version | split('.'))[:2] | join('.') }}
 
 recipe:
@@ -132,6 +132,10 @@ outputs:
         - libogg
         - libtheora
         - nlohmann_json
+        # VTK's OpenXR module only supports Windows and X11
+        - if: not osx
+          then:
+            - openxr-sdk
         - proj
         - sqlite
         - viskores >=1.1
@@ -210,10 +214,18 @@ outputs:
             - vtkmodules.vtkViewsCore
             - vtkmodules.vtkRenderingQt
             - vtkmodules.vtkRenderingVolume
+            - vtkmodules.vtkImagingOpenGL2
+            - vtkmodules.vtkIOGeoJSON
+            - vtkmodules.vtkRenderingExternal
+            - vtkmodules.vtkRenderingVR
+            - vtkmodules.vtkRenderingWebXR
             - vtkmodules.vtkInteractionWidgets
             - vtkmodules.vtkWebCore
             - vtkmodules.web
             - vtkmodules.web.utils
+            - if: not osx
+              then:
+                - vtkmodules.vtkRenderingOpenXR
             - if: not win
               then:
                 - vtkmodules.tk.vtkTkRenderWidget
