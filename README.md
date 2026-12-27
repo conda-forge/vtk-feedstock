@@ -122,6 +122,7 @@ Current release info
 | --- | --- | --- | --- |
 | [![Conda Recipe](https://img.shields.io/badge/recipe-vtk-green.svg)](https://anaconda.org/conda-forge/vtk) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/vtk.svg)](https://anaconda.org/conda-forge/vtk) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/vtk.svg)](https://anaconda.org/conda-forge/vtk) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/vtk.svg)](https://anaconda.org/conda-forge/vtk) |
 | [![Conda Recipe](https://img.shields.io/badge/recipe-vtk--base-green.svg)](https://anaconda.org/conda-forge/vtk-base) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/vtk-base.svg)](https://anaconda.org/conda-forge/vtk-base) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/vtk-base.svg)](https://anaconda.org/conda-forge/vtk-base) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/vtk-base.svg)](https://anaconda.org/conda-forge/vtk-base) |
+| [![Conda Recipe](https://img.shields.io/badge/recipe-vtk--devel-green.svg)](https://anaconda.org/conda-forge/vtk-devel) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/vtk-devel.svg)](https://anaconda.org/conda-forge/vtk-devel) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/vtk-devel.svg)](https://anaconda.org/conda-forge/vtk-devel) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/vtk-devel.svg)](https://anaconda.org/conda-forge/vtk-devel) |
 | [![Conda Recipe](https://img.shields.io/badge/recipe-vtk--io--ffmpeg-green.svg)](https://anaconda.org/conda-forge/vtk-io-ffmpeg) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/vtk-io-ffmpeg.svg)](https://anaconda.org/conda-forge/vtk-io-ffmpeg) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/vtk-io-ffmpeg.svg)](https://anaconda.org/conda-forge/vtk-io-ffmpeg) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/vtk-io-ffmpeg.svg)](https://anaconda.org/conda-forge/vtk-io-ffmpeg) |
 
 Installing vtk
@@ -141,7 +142,7 @@ How to use
 <summary>With conda</summary>
 
 ```
-conda install vtk vtk-base vtk-io-ffmpeg
+conda install vtk vtk-base vtk-devel vtk-io-ffmpeg
 ```
 
 </details>
@@ -150,7 +151,7 @@ conda install vtk vtk-base vtk-io-ffmpeg
 <summary>With mamba</summary>
 
 ```
-mamba install vtk vtk-base vtk-io-ffmpeg
+mamba install vtk vtk-base vtk-devel vtk-io-ffmpeg
 ```
 
 </details>
@@ -160,9 +161,9 @@ mamba install vtk vtk-base vtk-io-ffmpeg
 
 ```
 # for adding to your local project
-pixi add vtk vtk-base vtk-io-ffmpeg
+pixi add vtk vtk-base vtk-devel vtk-io-ffmpeg
 # for installing globally
-pixi global install vtk vtk-base vtk-io-ffmpeg
+pixi global install vtk vtk-base vtk-devel vtk-io-ffmpeg
 ```
 
 </details>
