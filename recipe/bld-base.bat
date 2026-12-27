@@ -8,8 +8,7 @@ set "CXXFLAGS=-MD"
 
 set PYTHON_MAJOR_VERSION=%PY_VER:~0,1%
 
-:: VTK_BUILD_PYI_FILES is disabled as a workaround for 
-:: https://github.com/conda-forge/vtk-feedstock/pull/417#issuecomment-3591995628
+:: VTK_BUILD_PYI_FILES is off as the .pyi files are generated after the install, see below
 cmake .. -G "Ninja" ^
     -Wno-dev ^
     -DCMAKE_BUILD_TYPE=Release ^
@@ -73,6 +72,15 @@ if errorlevel 1 exit 1
 
 ninja install -j %CPU_COUNT%
 if errorlevel 1 exit 1
+
+REM Generate the .pyi files from the installed modules. generate_pyi.py adds every directory in
+REM PATH to the DLL search path, in no defined order, so DLLs of the CI image can be loaded instead
+REM of ours: only keep the directories we need in PATH.
+setlocal
+set "PATH=%PREFIX%;%LIBRARY_BIN%;%SystemRoot%\System32;%SystemRoot%"
+"%PREFIX%\python.exe" -B -m vtkmodules.generate_pyi -p vtkmodules
+if errorlevel 1 exit 1
+endlocal
 
 REM Move vtkIOFFMPEG files to a staging directory for the vtk-io-ffmpeg subpackage
 for %%d in ("%PREFIX%\..\..") do set "FFMPEG_BASE=%%~fd"
