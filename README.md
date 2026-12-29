@@ -1,7 +1,7 @@
 About vtk-feedstock
 ===================
 
-Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/modules-feedstock/blob/main/LICENSE.txt)
+Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/vtk-feedstock/blob/main/LICENSE.txt)
 
 Home: http://www.vtk.org/
 
@@ -20,8 +20,8 @@ Current build status
 <table><tr>
     <td>GitHub Actions</td>
     <td>
-      <a href="https://github.com/conda-forge/modules-feedstock/actions/workflows/conda-build.yml">
-        <img src="https://github.com/conda-forge/modules-feedstock/actions/workflows/conda-build.yml/badge.svg?event=push&branch=main">
+      <a href="https://github.com/conda-forge/vtk-feedstock/actions/workflows/conda-build.yml">
+        <img src="https://github.com/conda-forge/vtk-feedstock/actions/workflows/conda-build.yml/badge.svg?event=push&branch=main">
       </a>
     </td>
   </tr>
